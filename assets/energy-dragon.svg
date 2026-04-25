@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dragonBg" x1="30" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A6B8A"/>
+      <stop offset="100%" stop-color="#0D3D5E"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer black border -->
+  <circle cx="64" cy="64" r="62" fill="#0a1a20"/>
+  <!-- Teal-blue background -->
+  <circle cx="64" cy="64" r="56" fill="url(#dragonBg)"/>
+  <!-- Diamond / gem shape (two triangles) -->
+  <polygon points="64,20 100,60 64,108 28,60" fill="white" opacity="0.92"/>
+  <!-- Inner diamond highlight -->
+  <polygon points="64,32 90,60 64,96 38,60" fill="#1A6B8A"/>
+  <!-- Center facet -->
+  <polygon points="64,44 82,60 64,82 46,60" fill="rgba(255,255,255,0.18)"/>
+  <!-- Top facet line -->
+  <line x1="64" y1="20" x2="100" y2="60" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  <line x1="64" y1="20" x2="28" y2="60" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+</svg>

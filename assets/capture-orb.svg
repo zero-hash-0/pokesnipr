@@ -1,0 +1,43 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="redTop" cx="42%" cy="30%" r="58%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#cc0000"/>
+    </radialGradient>
+    <radialGradient id="whiteBtm" cx="42%" cy="30%" r="58%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#c8c8c8"/>
+    </radialGradient>
+    <radialGradient id="btnGrad" cx="38%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d0d0d0"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- outer shadow -->
+  <circle cx="80" cy="82" r="66" fill="rgba(0,0,0,0.25)" filter="url(#shadow)"/>
+
+  <!-- red top half -->
+  <path d="M14 80 A66 66 0 0 1 146 80 Z" fill="url(#redTop)"/>
+
+  <!-- white bottom half -->
+  <path d="M14 80 A66 66 0 0 0 146 80 Z" fill="url(#whiteBtm)"/>
+
+  <!-- outer circle border -->
+  <circle cx="80" cy="80" r="66" fill="none" stroke="#1a1a1a" stroke-width="5"/>
+
+  <!-- center band -->
+  <rect x="14" y="73" width="132" height="14" fill="#1a1a1a"/>
+
+  <!-- center button outer ring -->
+  <circle cx="80" cy="80" r="20" fill="#1a1a1a"/>
+
+  <!-- center button face -->
+  <circle cx="80" cy="80" r="14" fill="url(#btnGrad)"/>
+
+  <!-- center button highlight -->
+  <circle cx="74" cy="74" r="5" fill="rgba(255,255,255,0.7)"/>
+</svg>

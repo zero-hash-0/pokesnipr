@@ -1,0 +1,22 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer black border -->
+  <circle cx="64" cy="64" r="62" fill="#111"/>
+  <!-- Red background -->
+  <circle cx="64" cy="64" r="56" fill="#D63030"/>
+  <!-- White flame: organic shape, pointed top, curved sides, wider base -->
+  <path d="
+    M64 20
+    C64 20, 74 38, 71 52
+    C70 57, 73 61, 77 58
+    C81 55, 83 47, 81 40
+    C87 50, 93 63, 91 78
+    C89 92, 80 103, 64 105
+    C48 103, 39 92, 37 78
+    C35 63, 41 50, 47 40
+    C45 47, 47 55, 51 58
+    C55 61, 58 57, 57 52
+    C54 38, 64 20, 64 20Z
+  " fill="white"/>
+  <!-- Ember highlight at base -->
+  <ellipse cx="64" cy="88" rx="12" ry="13" fill="rgba(255,170,50,0.4)"/>
+</svg>

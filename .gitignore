@@ -1,0 +1,5 @@
+.vercel
+.env*.local
+bot/config.json
+bot/rules.json
+bot/node_modules

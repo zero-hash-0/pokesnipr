@@ -1,0 +1,17 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer black border -->
+  <circle cx="64" cy="64" r="62" fill="#111"/>
+  <!-- Yellow background -->
+  <circle cx="64" cy="64" r="56" fill="#F7D000"/>
+  <!-- Black lightning bolt: wide at top, point at bottom -->
+  <path d="
+    M72 20
+    L44 68
+    L60 68
+    L52 108
+    L84 56
+    L68 56
+    L80 20
+    Z
+  " fill="#111"/>
+</svg>

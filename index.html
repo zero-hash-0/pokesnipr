@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokeSnipr | Pokemon Deal Radar</title>
+  <meta name="description" content="PokeSnipr tracks Pokemon card listings across marketplaces with deal scores, watchlists, and fast outbound buy links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PokeSnipr" />
+  <meta property="og:title" content="PokeSnipr | Pokemon Deal Radar" />
+  <meta property="og:description" content="Catch underpriced Pokemon card deals with live marketplace signals, real card art, and quick outbound buy links." />
+  <meta property="og:url" content="https://pokesnipr.com/" />
+  <meta property="og:image" content="https://pokesnipr.com/assets/share-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PokeSnipr | Pokemon Deal Radar" />
+  <meta name="twitter:description" content="Catch underpriced Pokemon card deals with live marketplace signals, real card art, and quick outbound buy links." />
+  <meta name="twitter:image" content="https://pokesnipr.com/assets/share-card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="grid-glow"></div>
+
+  <!-- Live sales ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE SALES</div>
+    <div class="ticker-track">
+      <div id="tickerInner" class="ticker-inner"></div>
+    </div>
+  </div>
+
+  <header class="topbar shell">
+    <a class="brand-lockup" href="#">
+      <img class="brand-orb" src="assets/capture-orb.svg" alt="Pokeball" />
+      <div>
+        <p class="eyebrow">Pokemon marketplace radar</p>
+        <h1>PokeSnipr</h1>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-button" href="#listings">Live feed</a>
+      <a class="ghost-button" href="#tools">Tools</a>
+      <a class="ghost-button" href="#stack">System</a>
+      <button id="upgradeBtn" class="upgrade-button" type="button" onclick="openPremiumModal()">Upgrade</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="status-pill">Live across 7 marketplaces</span>
+          <span class="status-pill alt-pill">Safe outbound quick-buy</span>
+          <span id="telegramConnectionBadge" class="status-pill muted-pill">Telegram not linked</span>
+        </div>
+        <h2 class="gradient-heading">Chase grails, spot sleepers, and move fast before the market does.</h2>
+        <p>
+          PokeSnipr turns multi-market listings into a visual hunt board with themed card panels,
+          urgency cues, real Pokemon artwork, and a quick-buy path that sends collectors straight to the source.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#listings">Enter the hunt</a>
+          <a class="ghost-button" href="#tools">Open tools</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="hero-art-card">
+          <img class="hero-mon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard" />
+          <div class="hero-art-copy">
+            <p class="eyebrow">Field scanner</p>
+            <h3>Mythic signal spike detected</h3>
+            <p id="scanSummary" class="scan-copy"></p>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article>
+            <span>Listings indexed</span>
+            <strong id="metricListings">0</strong>
+          </article>
+          <article>
+            <span>Marketplaces</span>
+            <strong id="metricMarkets">0</strong>
+          </article>
+          <article>
+            <span>Avg deal score</span>
+            <strong id="metricScore">0</strong>
+          </article>
+          <article>
+            <span>Watchlist</span>
+            <strong id="metricWatchlist">0</strong>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <section id="deck" class="trainer-deck">
+      <article class="deck-card deck-card-primary">
+        <div>
+          <p class="eyebrow">Trainer deck</p>
+          <h3>Fast-buy board for slab hunters and raw card snipers</h3>
+          <p>Color-coded deal cards, type energy highlights, and marketplace urgency all in one sweepable grid.</p>
+        </div>
+        <img src="assets/card-back.svg" alt="Card back" />
+      </article>
+      <article class="deck-card">
+        <img class="mini-icon" src="assets/energy-electric.svg" alt="Electric energy" />
+        <div>
+          <p class="eyebrow">Live signals</p>
+          <h3>Under-market cards</h3>
+          <p>Freshly listed cards with pricing pressure and fast action tags.</p>
+        </div>
+      </article>
+      <article class="deck-card">
+        <img class="mini-icon" src="assets/energy-fire.svg" alt="Fire energy" />
+        <div>
+          <p class="eyebrow">Auction heat</p>
+          <h3>Ending soon watch</h3>
+          <p>Live countdown cues show where last-minute bids matter most.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="featured-strip">
+      <div>
+        <p class="eyebrow">Hot lanes</p>
+        <h3>Choose the kind of hunt you want to run.</h3>
+      </div>
+      <div class="chip-row">
+        <button class="filter-chip is-active" data-chip="all">All targets</button>
+        <button class="filter-chip" data-chip="grail">Grail vault</button>
+        <button class="filter-chip" data-chip="raw">Raw sleepers</button>
+        <button class="filter-chip" data-chip="auction">Auction heat</button>
+        <button class="filter-chip" data-chip="under-market">Under market</button>
+        <button class="filter-chip" data-chip="gem">Gem scores</button>
+      </div>
+    </section>
+
+    <section class="featured-grail-panel">
+      <div class="section-head compact-head">
+        <div>
+          <p class="eyebrow">Featured grails</p>
+          <h3>High-attention cards collectors are chasing right now</h3>
+        </div>
+      </div>
+      <div id="featuredRail" class="featured-rail"></div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools" class="tools-section">
+      <div class="section-head">
+        <p class="eyebrow">Collector tools</p>
+        <h3>Built-in tools to sharpen your edge</h3>
+      </div>
+      <!-- Telegram connect — always visible, no premium required -->
+      <div class="tools-grid tools-grid-telegram">
+        <article class="tool-card reveal telegram-card-top">
+          <div class="tool-head">
+            <div class="tool-icon-wrap water-icon">
+              <img src="assets/energy-water.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Telegram alerts</p>
+              <h4>Connect your account</h4>
+            </div>
+          </div>
+          <div id="tgDisconnectedBody" class="tool-body">
+            <p class="tool-footnote">Link your Telegram to receive instant deal alerts and retail drop hits straight to your DMs.</p>
+            <div class="connect-steps">
+              <div class="connect-step"><span class="step-num">1</span><p>Click <strong>Generate connect code</strong> below</p></div>
+              <div class="connect-step"><span class="step-num">2</span><p>Open <a href="https://t.me/PokeSniprBot" target="_blank" rel="noreferrer">@PokeSniprBot</a> and send: <code>/connect YOUR_CODE</code></p></div>
+              <div class="connect-step"><span class="step-num">3</span><p>Linked instantly — no email needed</p></div>
+            </div>
+            <div id="tgCodeBox" class="tg-code-box" style="display:none">
+              <span class="meta-label">Your code — expires in 5 min</span>
+              <strong id="tgCodeValue" class="tg-code-value"></strong>
+              <p class="tool-footnote">Send <code>/connect <span id="tgCodeInline">…</span></code> to @PokeSniprBot</p>
+              <div class="tg-polling-row"><span class="tg-dot"></span><span>Waiting for bot…</span></div>
+            </div>
+            <div class="tg-button-row">
+              <button id="tgGenerateBtn" class="primary-button" type="button">Generate connect code</button>
+              <a class="ghost-button" href="https://t.me/PokeSniprBot" target="_blank" rel="noreferrer">Open bot →</a>
+            </div>
+          </div>
+          <div id="tgConnectedBody" class="tg-connected-body" style="display:none">
+            <div class="tg-connected-badge">
+              <span class="tg-check">✓</span>
+              <div>
+                <strong>Telegram connected</strong>
+                <p id="tgConnectedUser" class="tool-footnote"></p>
+              </div>
+            </div>
+            <div class="tg-button-row">
+              <button id="tgSendTestBtn" class="primary-button" type="button">Send test alert</button>
+              <button id="tgDisconnectBtn" class="ghost-button" type="button">Disconnect</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="toolsGate" class="premium-gate" style="display:none">
+        <div class="premium-gate-inner">
+          <img src="assets/energy-psychic.svg" alt="" />
+          <h3>Unlock collector tools</h3>
+          <p>Premium opens the full tools panel: deal calculator, price alerts, buy rules, retail drop radar, and Telegram mirroring.</p>
+          <button class="primary-button" type="button" onclick="openPremiumModal()">Upgrade to Premium</button>
+          <p class="tool-footnote">Have a code? <button class="link-btn" type="button" onclick="openPremiumModal()">Enter it here</button></p>
+        </div>
+      </div>
+      <div id="toolsContent" class="tools-grid">
+
+        <article class="tool-card reveal">
+          <div class="tool-head">
+            <div class="tool-icon-wrap fire-icon">
+              <img src="assets/energy-fire.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Deal calculator</p>
+              <h4>Is it worth buying?</h4>
+            </div>
+          </div>
+          <div class="tool-body">
+            <label>
+              <span>Your buy price ($)</span>
+              <input id="calcBuyPrice" type="number" placeholder="850" min="0" />
+            </label>
+            <label>
+              <span>Market comp ($)</span>
+              <input id="calcComp" type="number" placeholder="1200" min="0" />
+            </label>
+            <label>
+              <span>Grading cost (optional $)</span>
+              <input id="calcGrade" type="number" placeholder="25" min="0" />
+            </label>
+            <button id="calcButton" class="primary-button" type="button">Calculate deal</button>
+          </div>
+          <div id="calcResult" class="calc-result" style="display:none"></div>
+        </article>
+
+        <article class="tool-card reveal">
+          <div class="tool-head">
+            <div class="tool-icon-wrap psychic-icon">
+              <img src="assets/energy-psychic.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Price alerts</p>
+              <h4>Never miss your price</h4>
+            </div>
+          </div>
+          <div class="tool-body">
+            <label>
+              <span>Card name</span>
+              <input id="alertCardInput" type="text" placeholder="Umbreon VMAX PSA 10" />
+            </label>
+            <label>
+              <span>Alert me below ($)</span>
+              <input id="alertPriceInput" type="number" placeholder="1000" min="0" />
+            </label>
+            <button id="alertSaveBtn" class="primary-button" type="button">Set alert</button>
+          </div>
+          <div id="savedAlertsList" class="saved-alerts-list"></div>
+        </article>
+
+        <article class="tool-card reveal">
+          <div class="tool-head">
+            <div class="tool-icon-wrap dragon-icon">
+              <img src="assets/energy-dragon.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Top movers</p>
+              <h4>Best deals right now</h4>
+            </div>
+          </div>
+          <div id="topMoversList" class="top-movers-list"></div>
+        </article>
+
+        <article class="tool-card reveal buy-rules-card">
+          <div class="tool-head">
+            <div class="tool-icon-wrap electric-icon">
+              <img src="assets/energy-electric.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Buy rules lab</p>
+              <h4>Model instant-checkout opportunities</h4>
+            </div>
+          </div>
+          <div class="tool-body">
+            <label>
+              <span>Target card</span>
+              <input id="buyRuleCardInput" type="text" placeholder="Latias &amp; Latios GX" />
+            </label>
+            <div class="buy-rule-grid">
+              <label>
+                <span>Max landed ($)</span>
+                <input id="buyRulePriceInput" type="number" placeholder="950" min="0" />
+              </label>
+              <label>
+                <span>Marketplace</span>
+                <select id="buyRuleMarketplaceSelect">
+                  <option value="any">Any supported</option>
+                  <option value="eBay">eBay</option>
+                  <option value="TCGplayer">TCGplayer</option>
+                  <option value="PWCC">PWCC</option>
+                  <option value="Mercari">Mercari</option>
+                  <option value="Whatnot">Whatnot</option>
+                  <option value="Goldin">Goldin</option>
+                  <option value="Facebook Marketplace">Facebook Marketplace</option>
+                </select>
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input id="buyRuleAutoToggle" type="checkbox" />
+              <span>Mark as auto-buy when marketplace supports native checkout</span>
+            </label>
+            <button id="buyRuleSaveBtn" class="primary-button" type="button">Save buy rule</button>
+            <p class="tool-footnote">Rules are local right now. Auto-buy is only a readiness flag until an official marketplace checkout integration exists.</p>
+          </div>
+          <div id="buyRuleSummary" class="buy-rule-summary"></div>
+          <div id="buyRuleMatches" class="buy-rule-matches"></div>
+          <div id="savedBuyRulesList" class="saved-buy-rules-list"></div>
+        </article>
+
+
+        <article class="tool-card reveal retail-drop-card">
+          <div class="tool-head">
+            <div class="tool-icon-wrap fire-icon">
+              <img src="assets/energy-fire.svg" alt="" />
+            </div>
+            <div>
+              <p class="eyebrow">Retail drop radar</p>
+              <h4>Track Walmart, Target, Pokemon Center, and more</h4>
+            </div>
+          </div>
+          <div class="tool-body">
+            <label>
+              <span>Retailer</span>
+              <select id="dropRetailerSelect">
+                <option value="Walmart">Walmart</option>
+                <option value="Target">Target</option>
+                <option value="Pokemon Center">Pokemon Center</option>
+                <option value="Best Buy">Best Buy</option>
+                <option value="GameStop">GameStop</option>
+                <option value="Amazon">Amazon</option>
+              </select>
+            </label>
+            <label>
+              <span>Drop label</span>
+              <input id="dropLabelInput" type="text" placeholder="Pokemon 151 booster bundle" />
+            </label>
+            <label>
+              <span>Watch URL</span>
+              <input id="dropUrlInput" type="url" placeholder="https://www.target.com/s?searchTerm=pokemon+151" />
+            </label>
+            <label>
+              <span>Keywords</span>
+              <input id="dropKeywordsInput" type="text" placeholder="pokemon 151, booster bundle, elite trainer box" />
+            </label>
+            <div class="telegram-send-row">
+              <button id="dropSaveBtn" class="primary-button" type="button">Add drop watch</button>
+              <button id="dropRefreshBtn" class="ghost-button" type="button">Check now</button>
+            </div>
+            <p class="tool-footnote">Retail watches scan major retailer pages for Pokemon drop signals and can mirror hits to Telegram fast once your chat is connected.</p>
+          </div>
+          <div id="dropRadarSummary" class="buy-rule-summary"></div>
+          <div id="dropRadarList" class="saved-buy-rules-list"></div>
+        </article>
+
+      </div><!-- end toolsContent -->
+    </section>
+
+    <section class="intel-grid">
+      <article class="saved-search-panel">
+        <div class="section-head compact-head">
+          <div>
+            <p class="eyebrow">Saved searches</p>
+            <h3>Store your best hunt presets</h3>
+          </div>
+          <button id="saveSearchButton" class="ghost-button" type="button">Save current scan</button>
+        </div>
+        <div id="savedSearchList" class="saved-search-list"></div>
+      </article>
+
+      <article class="alerts-panel">
+        <div class="section-head compact-head">
+          <div>
+            <p class="eyebrow">Alert center</p>
+            <h3>Best signals from your live board</h3>
+          </div>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </article>
+    </section>
+
+    <section id="listings" class="control-panel">
+      <div class="control-grid">
+        <label>
+          <span>Search cards</span>
+          <input id="searchInput" type="search" placeholder="Charizard, Evolving Skies, PSA 10..." />
+        </label>
+        <label>
+          <span>Marketplace</span>
+          <select id="marketplaceSelect">
+            <option value="all">All marketplaces</option>
+          </select>
+        </label>
+        <label>
+          <span>Listing type</span>
+          <select id="typeSelect">
+            <option value="all">All types</option>
+            <option value="buy_now">Buy it now</option>
+            <option value="auction">Auction</option>
+          </select>
+        </label>
+        <label>
+          <span>Grade</span>
+          <select id="gradeSelect">
+            <option value="all">Any grade</option>
+            <option value="Raw">Raw</option>
+            <option value="PSA 10">PSA 10</option>
+            <option value="PSA 9">PSA 9</option>
+            <option value="BGS 9.5">BGS 9.5</option>
+            <option value="CGC 10">CGC 10</option>
+          </select>
+        </label>
+        <label>
+          <span>Max landed price</span>
+          <input id="maxPriceInput" type="range" min="50" max="2000" step="25" value="2000" />
+          <strong id="maxPriceLabel">$2,000</strong>
+        </label>
+        <label>
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="deal">Best deals first</option>
+            <option value="latest">Newest first</option>
+            <option value="ending">Ending soon</option>
+            <option value="price-asc">Lowest total</option>
+            <option value="price-desc">Highest total</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="query-bar">
+      <div class="query-copy">
+        <p class="eyebrow">Current scan</p>
+        <h3 id="activeScanLabel">All targets across every marketplace</h3>
+      </div>
+      <button id="clearFiltersButton" class="ghost-button" type="button">Reset filters</button>
+    </section>
+
+    <section class="results-head">
+      <div>
+        <p class="eyebrow">Unified feed</p>
+        <h3><span id="resultsCount">0</span> listings match your filters</h3>
+      </div>
+      <p class="results-note">
+        Quick Buy opens the original marketplace listing. No hidden checkout bots or fake automation.
+      </p>
+    </section>
+
+    <section class="feed-layout">
+      <section id="listingGrid" class="listing-grid"></section>
+      <aside class="saved-deck-panel">
+        <div class="saved-deck-head">
+          <div>
+            <p class="eyebrow">Saved deck</p>
+            <h3>Your watchlist cards</h3>
+          </div>
+          <span id="savedDeckCount" class="saved-deck-count">0</span>
+        </div>
+        <div class="saved-deck-metrics">
+          <article>
+            <span class="meta-label">Deck value</span>
+            <strong id="savedDeckValue">$0</strong>
+          </article>
+          <article>
+            <span class="meta-label">Best score</span>
+            <strong id="savedDeckBest">0/100</strong>
+          </article>
+        </div>
+        <div id="savedDeckList" class="saved-deck-list"></div>
+      </aside>
+    </section>
+
+    <section class="arena-band">
+      <article class="arena-panel">
+        <div>
+          <p class="eyebrow">Battle-tested workflow</p>
+          <h3>Spot, inspect, and launch in one motion</h3>
+          <p>Each listing supports a scanner-style detail view with urgency, comp gap, and collector notes before you jump to the marketplace.</p>
+        </div>
+        <img src="assets/card-back.svg" alt="Card back graphic" />
+      </article>
+    </section>
+
+    <section id="stack" class="info-grid">
+      <article class="info-card">
+        <div class="info-card-top">
+          <img src="assets/card-back.svg" alt="" />
+          <div>
+            <p class="eyebrow">Core stack</p>
+            <h3>Turn this into a real collector platform</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Marketplace ingestors using approved APIs or feeds.</li>
+          <li>Normalized listing schema for title, price, shipping, grade, seller, and buy URL.</li>
+          <li>Realtime alerts through Discord, Telegram, email, or push.</li>
+          <li>Search backed by Postgres plus Meilisearch or Elasticsearch.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-card-top">
+          <img src="assets/capture-orb.svg" alt="" />
+          <div>
+            <p class="eyebrow">Quick-buy design</p>
+            <h3>Fast without getting risky</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Use outbound links like "Buy on eBay" or "Open on TCGplayer".</li>
+          <li>Support cart or deep links only when a marketplace explicitly allows it.</li>
+          <li>Keep marketplace credentials off your servers unless an official integration exists.</li>
+          <li>Avoid browser bots that auto-complete checkout for users.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="operations" class="roadmap">
+      <div class="section-head">
+        <p class="eyebrow">Collector intel</p>
+        <h3>Built to help collectors move with confidence</h3>
+      </div>
+      <div class="roadmap-grid">
+        <article>
+          <span>01</span>
+          <h4>Fast visual scan</h4>
+          <p>Spot the card, price, deal score, freshness, and marketplace action path in one pass without opening five tabs.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h4>Sniper-style alerts</h4>
+          <p>Saved rules, watchlists, and Telegram workflows make it easier to react quickly when the right card shows up.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h4>Card-first routing</h4>
+          <p>When an exact listing page is not available, PokeSnipr now prefers the actual card page instead of dumping you into a broad search.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">
+        <img src="assets/capture-orb.svg" alt="PokeSnipr" />
+        PokeSnipr
+      </a>
+      <nav class="footer-links">
+        <a href="#listings">Live feed</a>
+        <a href="#tools">Tools</a>
+        <a href="#deck">Scanner deck</a>
+        <a href="#stack">Tech stack</a>
+        <a href="#operations">Collector intel</a>
+      </nav>
+      <p class="footer-note">Fan-built marketplace radar. Not affiliated with Nintendo, Game Freak, or The Pokémon Company.</p>
+    </footer>
+  </main>
+
+  <!-- Templates -->
+  <template id="listingCardTemplate">
+    <article class="listing-card reveal">
+      <div class="listing-art">
+        <img class="listing-frame" src="assets/listing-frame.svg" alt="" aria-hidden="true" />
+        <div class="listing-art-copy">
+          <span class="listing-marketplace"></span>
+          <p class="listing-rarity"></p>
+        </div>
+        <img class="listing-character-art" alt="" />
+        <div class="listing-character-wrap">
+          <img class="listing-energy" alt="" />
+          <div>
+            <p class="listing-character"></p>
+            <p class="listing-setline"></p>
+          </div>
+        </div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-meta-top">
+          <div>
+            <p class="listing-title"></p>
+            <p class="listing-hook"></p>
+          </div>
+          <button class="watch-button" type="button">Save</button>
+        </div>
+        <p class="listing-subtitle"></p>
+        <div class="listing-tags"></div>
+        <div class="listing-signals">
+          <div class="signal-head">
+            <span class="meta-label">Why this hit</span>
+            <strong class="signal-confidence"></strong>
+          </div>
+          <div class="signal-reasons"></div>
+        </div>
+        <div class="listing-price-row">
+          <div>
+            <span class="meta-label">Total landed</span>
+            <strong class="listing-total"></strong>
+          </div>
+          <div>
+            <span class="meta-label">Deal score</span>
+            <strong class="listing-score"></strong>
+          </div>
+        </div>
+        <div class="listing-stat-grid"></div>
+        <div class="listing-footer">
+          <button class="ghost-button inspect-button" type="button">Inspect</button>
+          <a class="primary-button listing-link" target="_blank" rel="noreferrer">Quick Buy</a>
+          <a class="ghost-button listing-source" target="_blank" rel="noreferrer">Open source</a>
+          <button class="ghost-button listing-telegram" type="button">Send to Telegram</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="featuredCardTemplate">
+    <article class="featured-card">
+      <img class="featured-art" alt="" />
+      <div class="featured-copy">
+        <p class="featured-name"></p>
+        <p class="featured-meta"></p>
+        <div class="featured-bottom">
+          <strong class="featured-price"></strong>
+          <button class="ghost-button featured-open" type="button">Inspect</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="savedCardTemplate">
+    <article class="saved-card">
+      <img class="saved-art" alt="" />
+      <div class="saved-copy">
+        <p class="saved-name"></p>
+        <p class="saved-meta"></p>
+        <div class="saved-actions">
+          <button class="ghost-button saved-inspect" type="button">Inspect</button>
+          <button class="ghost-button saved-remove" type="button">Remove</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="savedSearchTemplate">
+    <article class="saved-search-card">
+      <div class="saved-search-copy">
+        <p class="saved-search-name"></p>
+        <p class="saved-search-meta"></p>
+      </div>
+      <div class="saved-search-actions">
+        <button class="ghost-button saved-search-run" type="button">Run</button>
+        <button class="ghost-button saved-search-delete" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="alertTemplate">
+    <article class="alert-card">
+      <div class="alert-copy">
+        <p class="alert-title"></p>
+        <p class="alert-meta"></p>
+      </div>
+      <button class="ghost-button alert-open" type="button">Inspect</button>
+    </article>
+  </template>
+
+  <!-- Detail modal -->
+  <div id="detailModal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-modal></div>
+    <div class="detail-shell">
+      <button class="detail-close ghost-button" type="button" data-close-modal>Close</button>
+      <div class="detail-hero">
+        <div class="detail-hero-copy">
+          <p class="eyebrow">Scanner detail</p>
+          <h3 id="detailTitle"></h3>
+          <p id="detailSubtitle" class="detail-subtitle"></p>
+          <div class="detail-pills">
+            <span id="detailMarketplace" class="detail-pill"></span>
+            <span id="detailRarity" class="detail-pill"></span>
+            <span id="detailEnergy" class="detail-pill"></span>
+          </div>
+        </div>
+        <div id="detailArtWrap" class="detail-art-wrap">
+          <img id="detailEnergyIcon" class="detail-energy-icon" alt="" />
+          <img id="detailCharacterArt" class="detail-character-art" alt="" />
+          <img id="detailFrame" class="detail-frame" src="assets/listing-frame.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <span class="meta-label">Total landed</span>
+          <strong id="detailTotal"></strong>
+        </article>
+        <article class="detail-card">
+          <span class="meta-label">Tracked comp</span>
+          <strong id="detailComp"></strong>
+        </article>
+        <article class="detail-card">
+          <span class="meta-label">Comp gap</span>
+          <strong id="detailGap"></strong>
+        </article>
+        <article class="detail-card">
+          <span class="meta-label">Urgency</span>
+          <strong id="detailUrgency"></strong>
+        </article>
+      </div>
+      <div class="detail-columns">
+        <article class="detail-note">
+          <p class="eyebrow">Collector note</p>
+          <p id="detailNarrative"></p>
+        </article>
+        <article class="detail-note">
+          <p class="eyebrow">Why this hit</p>
+          <div id="detailSignalConfidence" class="detail-signal-confidence"></div>
+          <ul id="detailReasons"></ul>
+        </article>
+        <article class="detail-note">
+          <p class="eyebrow">Listing stats</p>
+          <ul id="detailStats"></ul>
+        </article>
+      </div>
+      <div class="detail-actions">
+        <a id="detailBuyLink" class="primary-button" target="_blank" rel="noreferrer">Go to listing</a>
+        <a id="detailSourceLink" class="ghost-button" target="_blank" rel="noreferrer">Open marketplace</a>
+        <button id="detailTelegramButton" class="ghost-button" type="button">Send to Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium modal -->
+  <div id="premiumModal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" id="premiumBackdrop" data-close-premium-modal></div>
+    <div class="detail-shell premium-shell">
+      <button class="detail-close ghost-button" type="button" id="premiumClose" data-close-premium-modal>×</button>
+      <div class="premium-modal-hero">
+        <img src="assets/capture-orb.svg" alt="" />
+        <h2>PokeSnipr Premium</h2>
+        <p>Everything you need to scan, track, and react faster when cards or retail drops appear.</p>
+      </div>
+      <div class="premium-tiers">
+        <div class="tier-card tier-free">
+          <h3>Free</h3>
+          <p class="tier-price">$0</p>
+          <ul>
+            <li>✓ View the starter live feed</li>
+            <li>✓ Basic filters</li>
+            <li>✓ Featured grails</li>
+            <li>✓ Card inspect modal</li>
+            <li class="tier-locked">Collector tools panel locked</li>
+            <li class="tier-locked">Full feed + extended deal flow locked</li>
+            <li class="tier-locked">Telegram mirroring locked</li>
+            <li class="tier-locked">Drop radar locked</li>
+          </ul>
+        </div>
+        <div class="tier-card tier-premium">
+          <div class="tier-badge">Best value</div>
+          <h3>Premium</h3>
+          <p class="tier-price">$9 <span>/mo</span></p>
+          <ul>
+            <li>✓ Full live feed</li>
+            <li>✓ All collector tools</li>
+            <li>✓ Price alerts + buy rules</li>
+            <li>✓ Telegram mirroring + test alerts</li>
+            <li>✓ Saved deck + saved searches</li>
+            <li>✓ Retail drop radar</li>
+            <li>✓ Featured movers + scanner detail</li>
+            <li>✓ Priority product updates</li>
+          </ul>
+          <a href="#" class="primary-button" id="stripePayBtn" target="_blank" rel="noreferrer">Get Premium →</a>
+        </div>
+      </div>
+      <div class="premium-code-section">
+        <p class="eyebrow">Have an access code?</p>
+        <div class="premium-code-row">
+          <input id="premiumCodeInput" type="text" placeholder="ENTER CODE" maxlength="20" />
+          <button id="premiumCodeBtn" class="primary-button" type="button">Activate</button>
+        </div>
+        <p id="premiumCodeMsg" class="tool-footnote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="appToast" class="app-toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>

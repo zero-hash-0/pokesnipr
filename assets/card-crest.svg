@@ -1,0 +1,15 @@
+<svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="crestA" x1="40" y1="28" x2="171" y2="186" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE177"/>
+      <stop offset="1" stop-color="#FF9F40"/>
+    </linearGradient>
+  </defs>
+  <rect x="38" y="32" width="144" height="156" rx="26" fill="#07101B" stroke="#A9D8FF" stroke-width="6"/>
+  <rect x="52" y="48" width="116" height="126" rx="20" fill="url(#crestA)"/>
+  <path d="M78 130C92.6667 94 114.667 79.3333 144 86C137.333 115.333 115.333 137.333 78 152V130Z" fill="#07101B" opacity="0.85"/>
+  <circle cx="93" cy="87" r="18" fill="#07101B"/>
+  <path d="M89 74H97V100H89V74Z" fill="#FFE177"/>
+  <path d="M80 87H106V95H80V87Z" fill="#FFE177"/>
+  <path d="M70 162L150 58" stroke="#F4FBFF" stroke-width="10" stroke-linecap="round"/>
+</svg>

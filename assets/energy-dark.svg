@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer black border -->
+  <circle cx="64" cy="64" r="62" fill="#0d0d1a"/>
+  <!-- Dark navy background -->
+  <circle cx="64" cy="64" r="56" fill="#1B2B4A"/>
+  <!-- Crescent moon: full dark disc offset to create crescent -->
+  <!-- Full disc (slightly lighter) -->
+  <circle cx="64" cy="64" r="32" fill="#253D64"/>
+  <!-- Overlay circle offset right to bite out crescent -->
+  <circle cx="76" cy="58" r="28" fill="#1B2B4A"/>
+  <!-- Subtle star accent -->
+  <circle cx="88" cy="46" r="3" fill="rgba(180,200,255,0.3)"/>
+  <circle cx="78" cy="34" r="2" fill="rgba(180,200,255,0.2)"/>
+</svg>
